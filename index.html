@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CONTROLE ON/OFF - Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="tab-container">
+        <div class="tab-header">
+            <button class="tab-button active" data-tab="principios">Princípios</button>
+            <button class="tab-button" data-tab="componentes">Componentes</button>
+            <button class="tab-button" data-tab="aplicacoes">Aplicações</button>
+            <button class="tab-button" data-tab="vantagens">Vantagens/Desvantagens</button>
+            <button class="tab-button" data-tab="exemplos">Exemplos Práticos</button>
+            <button class="tab-button" data-tab="situacao">Situação-Problema</button>
+        </div>
+        <div class="tab-content" id="principios">
+            <h2>Princípios do Controle On/Off</h2>  
+			<p>1. ⚙️ Princípios do Controle On/Off<p>
+<p>O controle On/Off é uma técnica simples e eficaz usada para manter uma variável dentro de um intervalo desejado. Ele funciona com dois estados: ligado (On) e desligado (Off), sem intermediários.<p>
+
+<p>Funcionamento básico: Quando a variável controlada (como temperatura, nível ou pressão) ultrapassa um limite predefinido, o atuador é acionado (On). Quando retorna ao valor desejado, o atuador é desligado (Off).<p>
+
+<p>Histerese: Para evitar oscilações rápidas (chattering), é comum aplicar uma faixa de histerese, que define uma margem entre ligar e desligar.<p>
+        </div>
+        <div class="tab-content" id="componentes" style="display:none">
+            <h2>Componentes do Sistema</h2>
+            <p>🧩 Componentes do Sistema<p>
+<p>Sensor: Mede a variável de processo (ex: termômetro, sensor de nível).<p>
+
+<p>Controlador: Decide se o atuador deve ligar ou desligar com base na leitura do sensor (ex: CLP Siemens S7-1215).<p>
+
+<p>Atuador: Executa a ação física (ex: relé, motor, válvula).<p>
+
+<p>Interface Homem-Máquina (IHM): Permite ao operador visualizar e interagir com o sistema (ex: KTP700 Basic).<p>
+
+<p>Supervisório: Software para monitoramento e controle remoto (ex: Elipse E3 ou Node-RED).<p>
+        </div>
+        <div class="tab-content" id="aplicacoes" style="display:none">
+            <h2>Aplicações</h2>
+            <p> 🏭 Aplicações<p>
+<p>Automação Industrial: Controle de bombas em tanques, ventiladores em sistemas de exaustão.<p>
+
+<p>Controle de Temperatura: Geladeiras, aquecedores, fornos industriais.<p>
+
+<p>Exemplo concreto: Um forno industrial que liga o aquecedor quando a temperatura cai abaixo de 180 °C e desliga ao atingir 200 °C.<p>
+        </div>
+        <div class="tab-content" id="vantagens" style="display:none">
+            <h2>Vantagens e Desvantagens</h2>
+            <h3>Vantagens</h3>
+            <ul>
+                <li>Simplicidade na implementação e manutenção.</li>
+                <li>Baixo custo.</li>
+                <li>Rápida resposta ao erro maior que a banda de ação.</li>
+            </ul>
+            <h3>Desvantagens</h3>
+            <ul>
+                <li>Oscilações contínuas em torno do setpoint (histerese necessária).</li>
+                <li>Não adequado para processos que exigem controle fino ou preciso.</li>
+                <li>Pode causar desgaste rápido nos componentes atuadores devido às ligações/desligações frequentes.</li>
+            </ul>
+        </div>
+        <div class="tab-content" id="exemplos" style="display:none">
+            <h2>Exemplos Práticos</h2>
+            <p>Um sistema de controle de nível em uma caixa d'água que liga a bomba quando o nível está baixo e desliga quando cheio. Pode-se otimizar o sistema utilizando uma banda morta (histerese) para evitar liga/desliga contínuos, ou implementar temporizadores para limitar a frequência de chaveamento.</p>
+        </div>
+        <div class="tab-content" id="situacao" style="display:none">
+            <h2>Situação-Problema</h2>
+            <p>Em uma indústria alimentícia, o tanque de armazenamento de um líquido químico deve manter o nível entre limites mínimos e máximos com controle simples usando um sistema On/Off.</p>
+            <h3>Desafios</h3>
+            <ul>
+                <li>Oscilações do nível que podem causar transbordamento ou falta do líquido.</li>
+                <li>Desgaste da válvula solenóide devido acionamentos muito frequentes.</li>
+                <li>Garantir que o sistema seja seguro e confiável durante o funcionamento automatizado.</li>
+            </ul>
+            <h3>Possíveis Soluções</h3>
+            <ul>
+                <li>Utilizar histerese programada para reduzir oscilações.</li>
+                <li>Implementar temporizações de bloqueio para intervalos mínimos entre liga/desliga.</li>
+                <li>Monitorar continuamente com sensor para alertar falhas e garantir segurança.</li>
+            </ul>
+            <h3>Objetivo do Projeto</h3>
+            <p>Desenvolver um sistema de controle On/Off para manter o nível do tanque dentro da faixa definida, garantindo operacionalidade segura, redução do desgaste dos atuadores, e confiabilidade do processo.</p>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
